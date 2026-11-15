@@ -38,24 +38,26 @@ console.log('🧪 TRIPONA AUTHENTICATION & ANIMATION AUDIT SUITE');
 console.log('====================================================\n');
 
 // ----------------------------------------------------
-// TEST GROUP 1: AUTH MODAL INTEGRITY & FEATURES
+// TEST GROUP 1: AUTH MODAL & SUCCESS MODAL INTEGRITY
 // ----------------------------------------------------
-console.log('📌 [Test Group 1] Verifying AuthModal Component Implementation...');
+console.log('📌 [Test Group 1] Verifying AuthModal & LoginSuccessModal Implementation...');
 
 const authModalPath = path.join(rootDir, 'client', 'src', 'components', 'AuthModal.jsx');
 assert(fs.existsSync(authModalPath), 'AuthModal.jsx file exists');
 
+const loginSuccessModalPath = path.join(rootDir, 'client', 'src', 'components', 'LoginSuccessModal.jsx');
+assert(fs.existsSync(loginSuccessModalPath), 'LoginSuccessModal.jsx file exists');
+
 const authModalContent = fs.readFileSync(authModalPath, 'utf8');
+const successModalContent = fs.readFileSync(loginSuccessModalPath, 'utf8');
 
 assert(authModalContent.includes('showPassword') && authModalContent.includes('setShowPassword'), 'Password visibility toggle state is implemented');
 assert(authModalContent.includes('Eye') && authModalContent.includes('EyeOff'), 'Eye and EyeOff icons imported from lucide-react');
 assert(authModalContent.includes('rememberMe') && authModalContent.includes('setRememberMe'), 'Remember-me functionality is implemented');
-assert(authModalContent.includes('confetti'), 'Celebration confetti integrated on login success');
 assert(authModalContent.includes('if (loading) return;'), 'Duplicate form submissions are strictly prevented');
 assert(authModalContent.includes("e.key === 'Escape'"), 'Escape key handler closes modal for accessibility');
 assert(authModalContent.includes('e.target === e.currentTarget'), 'Backdrop click-to-close handler implemented');
 assert(authModalContent.includes("document.body.style.overflow = 'hidden'"), 'Background scroll lock active when modal open');
-assert(authModalContent.includes('clearTimeout'), 'Timer cleanup prevents memory leaks on modal unmount');
 assert(authModalContent.includes('role="dialog"') && authModalContent.includes('aria-modal="true"'), 'WAI-ARIA modal accessibility attributes present');
 
 // ----------------------------------------------------
@@ -68,6 +70,9 @@ assert(fs.existsSync(authContextPath), 'AuthContext.jsx exists');
 
 const authContextContent = fs.readFileSync(authContextPath, 'utf8');
 
+assert(authContextContent.includes('triggerLoginSuccess'), 'Global triggerLoginSuccess function implemented');
+assert(authContextContent.includes('confetti'), 'Celebration confetti integrated on login success');
+assert(authContextContent.includes('3200'), 'Login success animation duration configured for 3.2s (within 1-4 seconds window)');
 assert(authContextContent.includes('persistUserSession'), 'Session persistence manager function defined');
 assert(authContextContent.includes('sessionStorage'), 'Supports sessionStorage for non-remembered sessions');
 assert(authContextContent.includes('localStorage'), 'Supports localStorage for persistent sessions');
@@ -100,12 +105,13 @@ assert(!isValidPassword(''), 'Empty password fails');
 // ----------------------------------------------------
 console.log('\n📌 [Test Group 4] Verifying Animations & Accessibility...');
 
-assert(authModalContent.includes('@keyframes fadeSlideUp'), 'Entrance fadeSlideUp keyframes defined');
-assert(authModalContent.includes('@keyframes popIn'), 'Success checkmark popIn keyframes defined');
-assert(authModalContent.includes('@keyframes ringPulse'), 'Pulsing glowing ring keyframes defined');
-assert(authModalContent.includes('@keyframes sparkle'), 'Ambient sparkles keyframes defined');
-assert(authModalContent.includes('@keyframes progressBar'), 'Countdown timer progress bar keyframes defined');
-assert(authModalContent.includes('@media (prefers-reduced-motion: reduce)'), 'Prefers-reduced-motion media query implemented for accessibility');
+assert(successModalContent.includes('@keyframes fadeSlideUp'), 'Entrance fadeSlideUp keyframes defined');
+assert(successModalContent.includes('@keyframes popIn'), 'Success checkmark popIn keyframes defined');
+assert(successModalContent.includes('@keyframes ringPulse'), 'Pulsing glowing ring keyframes defined');
+assert(successModalContent.includes('@keyframes sparkle'), 'Ambient sparkles keyframes defined');
+assert(successModalContent.includes('@keyframes progressBar3s'), 'Countdown timer progress bar keyframes defined');
+assert(successModalContent.includes('3.2s'), 'Progress bar animation matched to 3.2s');
+assert(successModalContent.includes('@media (prefers-reduced-motion: reduce)'), 'Prefers-reduced-motion media query implemented for accessibility');
 
 // ----------------------------------------------------
 // TEST GROUP 5: RESPONSIVE LAYOUT CONSTRAINTS

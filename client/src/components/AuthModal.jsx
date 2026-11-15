@@ -16,7 +16,7 @@ import confetti from 'canvas-confetti';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthModal({ isOpen, onClose }) {
-  const { login, register, loginWithGoogle, resetPassword } = useAuth();
+  const { login, register, loginWithGoogle, resetPassword, triggerLoginSuccess } = useAuth();
 
   const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState('');
@@ -28,9 +28,6 @@ export default function AuthModal({ isOpen, onClose }) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [isForgotPass, setIsForgotPass] = useState(false);
-  const [loginSuccess, setLoginSuccess] = useState(null); // { name, isNew }
-
-  const dismissTimerRef = useRef(null);
 
   // Keyboard accessibility (ESC to close) & background scroll lock
   useEffect(() => {
@@ -49,38 +46,16 @@ export default function AuthModal({ isOpen, onClose }) {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = originalOverflow;
-      if (dismissTimerRef.current) {
-        clearTimeout(dismissTimerRef.current);
-      }
     };
   }, [isOpen, loading, onClose]);
 
   if (!isOpen) return null;
 
-  // Safe confetti celebration trigger
-  const fireConfetti = () => {
-    try {
-      if (typeof confetti === 'function') {
-        confetti({
-          particleCount: 50,
-          spread: 60,
-          origin: { y: 0.65 },
-          colors: ['#A855F7', '#EC4899', '#06B6D4', '#EAB308'],
-          disableForReducedMotion: true
-        });
-      }
-    } catch (e) {
-      // Graceful fallback if canvas is restricted
-    }
-  };
-
   const triggerSuccess = (displayName, isNew = false) => {
-    setLoginSuccess({ name: displayName, isNew });
-    fireConfetti();
-    dismissTimerRef.current = setTimeout(() => {
-      setLoginSuccess(null);
-      onClose();
-    }, 2000);
+    if (triggerLoginSuccess) {
+      triggerLoginSuccess(displayName, isNew, 3200);
+    }
+    onClose();
   };
 
   // Email format validation
@@ -202,100 +177,6 @@ export default function AuthModal({ isOpen, onClose }) {
       setLoading(false);
     }
   };
-
-  // ✅ Success Animation Screen
-  if (loginSuccess) {
-    return (
-      <div 
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
-        role="dialog"
-        aria-modal="true"
-      >
-        <div 
-          className="relative w-full max-w-md rounded-3xl p-8 sm:p-10 bg-[#0d0d14] border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_60px_rgba(168,85,247,0.4)] flex flex-col items-center text-center motion-safe:animate-fadeSlideUp"
-        >
-          <style>{`
-            @keyframes fadeSlideUp { 
-              from { opacity: 0; transform: translateY(20px) scale(0.96); } 
-              to { opacity: 1; transform: translateY(0) scale(1); } 
-            }
-            @keyframes popIn { 
-              0% { transform: scale(0); opacity: 0; } 
-              60% { transform: scale(1.15); } 
-              100% { transform: scale(1); opacity: 1; } 
-            }
-            @keyframes ringPulse { 
-              0%, 100% { box-shadow: 0 0 0 0 rgba(168,85,247,0.6); } 
-              50% { box-shadow: 0 0 0 16px rgba(168,85,247,0); } 
-            }
-            @keyframes sparkle { 
-              0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); } 
-              50% { opacity: 1; transform: scale(1) rotate(180deg); } 
-            }
-            @keyframes progressBar { 
-              from { width: 0%; } 
-              to { width: 100%; } 
-            }
-            .animate-fadeSlideUp {
-              animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .animate-fadeSlideUp, * {
-                animation: none !important;
-                transition: none !important;
-              }
-            }
-          `}</style>
-
-          {/* Animated ring + checkmark */}
-          <div className="relative mb-5">
-            <div 
-              className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-tr from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center motion-safe:ringPulse"
-              style={{ animation: 'ringPulse 1.6s ease-in-out infinite' }}
-            >
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#0d0d14] flex items-center justify-center">
-                <Check 
-                  size={36} 
-                  className="text-emerald-400" 
-                  strokeWidth={3}
-                  style={{ animation: 'popIn 0.45s cubic-bezier(0.175,0.885,0.32,1.275) 0.15s both' }} 
-                />
-              </div>
-            </div>
-            {/* Sparkles */}
-            {['-top-2 -right-1', 'top-0 -left-3', '-bottom-1 right-0'].map((pos, i) => (
-              <Sparkles 
-                key={i} 
-                size={16} 
-                className="absolute text-yellow-400 pointer-events-none"
-                style={{ 
-                  animation: `sparkle 1.2s ease-in-out ${i * 0.25}s infinite` 
-                }} 
-              />
-            ))}
-          </div>
-
-          <h2 className="text-xl sm:text-2xl font-bold text-white mb-1">
-            {loginSuccess.isNew ? '🎉 Account Created!' : '✈️ Welcome Back!'}
-          </h2>
-          <p className="text-purple-300 font-semibold text-base sm:text-lg mb-1 truncate max-w-full">
-            {loginSuccess.name}
-          </p>
-          <p className="text-white/60 text-xs sm:text-sm">
-            {loginSuccess.isNew ? 'Your TRIPONA journey begins now' : 'Ready to plan your next adventure?'}
-          </p>
-
-          {/* Countdown progress bar */}
-          <div className="w-full mt-6 h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div 
-              className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-emerald-400 rounded-full"
-              style={{ animation: 'progressBar 2s linear forwards' }} 
-            />
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div 

@@ -9,6 +9,7 @@ import AIPlannerModal from './components/AIPlannerModal';
 import DestinationsModal from './components/DestinationsModal';
 import MyTripsModal from './components/MyTripsModal';
 import AuthModal from './components/AuthModal';
+import LoginSuccessModal from './components/LoginSuccessModal';
 import ServicesExplorerModal from './components/ServicesExplorerModal';
 import BookingCheckoutModal from './components/BookingCheckoutModal';
 import MyBookingsModal from './components/MyBookingsModal';
@@ -169,6 +170,8 @@ function AppContent() {
         isOpen={authOpen}
         onClose={() => setAuthOpen(false)}
       />
+
+      <LoginSuccessModal />
 
       <TravelIntelligenceModal
         isOpen={intelligenceOpen}

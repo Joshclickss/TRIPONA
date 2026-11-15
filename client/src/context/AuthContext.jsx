@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import confetti from 'canvas-confetti';
 import { 
   auth, 
   googleProvider, 
@@ -40,6 +41,33 @@ export const AuthProvider = ({ children }) => {
 
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState(null);
+  const [loginSuccess, setLoginSuccess] = useState(null); // { name, isNew }
+  const loginSuccessTimerRef = useRef(null);
+
+  // Global trigger for the 3.2s luxury login animation
+  const triggerLoginSuccess = (displayName, isNew = false, durationMs = 3200) => {
+    if (loginSuccessTimerRef.current) {
+      clearTimeout(loginSuccessTimerRef.current);
+    }
+    setLoginSuccess({ name: displayName, isNew });
+
+    // Safe celebration confetti
+    try {
+      if (typeof confetti === 'function') {
+        confetti({
+          particleCount: 65,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#A855F7', '#EC4899', '#06B6D4', '#EAB308'],
+          disableForReducedMotion: true
+        });
+      }
+    } catch (e) {}
+
+    loginSuccessTimerRef.current = setTimeout(() => {
+      setLoginSuccess(null);
+    }, durationMs);
+  };
 
   // Helper to persist or clear session tokens across local or session storage
   const persistUserSession = (userObj, token, remember = true) => {
@@ -91,6 +119,15 @@ export const AuthProvider = ({ children }) => {
 
     // Listen to real Firebase authentication state changes
     if (auth) {
+      // Check for incoming redirect authentication results
+      getRedirectResult(auth).then((result) => {
+        if (!isMounted) return;
+        if (result && result.user) {
+          const loggedName = result.user.displayName || result.user.email?.split('@')[0] || 'Voyager';
+          triggerLoginSuccess(loggedName, false, 3200);
+        }
+      }).catch(() => {});
+
       const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
         if (!isMounted) return;
         if (firebaseUser) {
@@ -167,6 +204,7 @@ export const AuthProvider = ({ children }) => {
       setUser(loggedUser);
       setAuthError(null);
       persistUserSession(loggedUser, idToken, remember);
+      triggerLoginSuccess(loggedName, false, 3200);
       return { success: true, user: loggedUser };
     } catch (err) {
       let friendlyError = err.message || 'Login failed.';
@@ -233,6 +271,7 @@ export const AuthProvider = ({ children }) => {
       setUser(newUser);
       setAuthError(null);
       persistUserSession(newUser, idToken, remember);
+      triggerLoginSuccess(trimmedName, true, 3200);
       return { success: true, user: newUser };
     } catch (err) {
       let friendlyError = err.message || 'Registration failed.';
@@ -283,6 +322,7 @@ export const AuthProvider = ({ children }) => {
       setUser(loggedUser);
       setAuthError(null);
       persistUserSession(loggedUser, idToken, true);
+      triggerLoginSuccess(loggedName, false, 3200);
       return { success: true, user: loggedUser };
     } catch (err) {
       if (err.code === 'auth/popup-closed-by-user') {
@@ -329,6 +369,7 @@ export const AuthProvider = ({ children }) => {
       console.warn('Sign out warning:', e);
     }
     setUser(null);
+    setLoginSuccess(null);
     persistUserSession(null, null);
   };
 
@@ -369,6 +410,9 @@ export const AuthProvider = ({ children }) => {
       user,
       loading,
       authError,
+      loginSuccess,
+      triggerLoginSuccess,
+      clearLoginSuccess: () => setLoginSuccess(null),
       login,
       loginWithGoogle,
       register,
