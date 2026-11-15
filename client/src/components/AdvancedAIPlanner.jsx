@@ -11,6 +11,7 @@ import {
   Bookmark,
   Share2,
   Download,
+  FileText,
   Copy,
   RefreshCw,
   Clock,
@@ -36,7 +37,7 @@ import { useTrip } from '../context/TripContext';
 import { useAuth } from '../context/AuthContext';
 import { useBooking } from '../context/BookingContext';
 import TripRouteMap from './TripRouteMap';
-import { exportTripToPdf } from '../utils/exportPdf';
+import { exportTripToPdf, exportLetterheadToPdf } from '../utils/exportPdf';
 import { apiRequest } from '../services/api';
 import { getCurrencyForDestination } from '../utils/currency';
 
@@ -353,11 +354,20 @@ export default function AdvancedAIPlanner({ initialDestination = '' }) {
     setTimeout(() => setCopiedStatus(false), 3000);
   };
 
-  // Export 14-Section PDF Travel Booklet
-  const handleExportPDF = () => {
+  // Export 15-Section PDF Travel Booklet (with Letterhead Letterpad Page 1)
+  const handleExportPDF = async () => {
     if (!currentTrip) return;
-    exportTripToPdf(currentTrip);
-    showToast('📄 14-Section TRIPONA Travel Booklet downloading!');
+    showToast('📄 Generating 15-Section TRIPONA Travel Booklet & Letterpad...');
+    await exportTripToPdf(currentTrip);
+    showToast('✅ TRIPONA Travel Booklet & Letterpad downloaded!');
+  };
+
+  // Export Official Travel Letterhead Letterpad standalone
+  const handleExportLetterhead = async () => {
+    if (!currentTrip) return;
+    showToast('📑 Generating Official Tripona Travel Letterpad...');
+    await exportLetterheadToPdf(currentTrip);
+    showToast('✅ Official Tripona Travel Letterpad downloaded!');
   };
 
   const loadingMessages = [
@@ -790,11 +800,20 @@ export default function AdvancedAIPlanner({ initialDestination = '' }) {
 
                     <button
                       onClick={handleExportPDF}
-                      title="Generate 14-section travel booklet PDF"
+                      title="Generate 15-section complete travel booklet with Letterhead Letterpad PDF"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-purple-600/30 to-cyan-600/30 hover:from-purple-600/45 hover:to-cyan-600/45 text-white border border-cyan-400/30 active:scale-95 transition-all shadow-md"
                     >
                       <Download size={14} className="text-cyan-400" />
-                      <span>14-Page PDF Booklet</span>
+                      <span>Booklet & Letterpad</span>
+                    </button>
+
+                    <button
+                      onClick={handleExportLetterhead}
+                      title="Download Official Tripona Travel Letterhead & Letterpad PDF"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/15 text-purple-200 border border-white/20 active:scale-95 transition-all"
+                    >
+                      <FileText size={14} className="text-purple-400" />
+                      <span>Official Letterpad</span>
                     </button>
 
                     <button

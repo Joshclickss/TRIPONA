@@ -10,6 +10,7 @@ import {
   Sparkles,
   Download,
   Share2,
+  FileText,
   Copy,
   Check,
   ChevronDown,
@@ -17,7 +18,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTrip } from '../context/TripContext';
-import { exportTripToPdf } from '../utils/exportPdf';
+import { exportTripToPdf, exportLetterheadToPdf } from '../utils/exportPdf';
 
 export default function MyTripsModal({ isOpen, onClose, onPlanNewTrip }) {
   const { user, isAuthenticated } = useAuth();
@@ -169,11 +170,19 @@ export default function MyTripsModal({ isOpen, onClose, onPlanNewTrip }) {
                     {/* Actions Row */}
                     <div className="flex items-center gap-2 shrink-0">
                       <button
-                        title="Download PDF"
+                        title="Download Complete 15-Section Booklet & Letterpad (PDF)"
                         onClick={() => exportTripToPdf(trip)}
                         className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-cyan-300 flex items-center justify-center border border-white/10 transition-colors"
                       >
                         <Download size={14} />
+                      </button>
+
+                      <button
+                        title="Download Official Travel Letterpad (PDF)"
+                        onClick={() => exportLetterheadToPdf(trip)}
+                        className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-purple-300 flex items-center justify-center border border-white/10 transition-colors"
+                      >
+                        <FileText size={14} />
                       </button>
 
                       <button
