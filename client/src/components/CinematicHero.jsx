@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Play, Pause, Volume2, VolumeX, ChevronLeft, ChevronRight, Compass, Sparkles, ArrowRight } from 'lucide-react';
+import { Play, Pause, Volume2, VolumeX, ChevronLeft, ChevronRight, Compass, ArrowRight } from 'lucide-react';
 import { ambientSound } from '../utils/ambientAudio';
 
 const SCENES = [
@@ -155,11 +155,10 @@ export default function CinematicHero({ onStartPlanning, onExploreDestinations }
             {/* Start Planning Button */}
             <button
               onClick={onStartPlanning}
-              className="group relative inline-flex items-center gap-2.5 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-bold text-white glass-panel border border-cyan-400/40 hover:border-cyan-300 hover:bg-white/15 backdrop-blur-2xl shadow-[0_0_35px_rgba(34,211,238,0.35)] hover:shadow-[0_0_50px_rgba(34,211,238,0.6)] transition-all duration-300 active:scale-95"
+              className="group relative inline-flex items-center gap-2 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full text-xs sm:text-sm font-semibold text-[#08090A] bg-white hover:bg-neutral-200 transition-all duration-200 shadow-lg active:scale-95"
             >
-              <div className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
               <span className="tracking-wide">Start Planning</span>
-              <Sparkles size={16} className="text-cyan-300 group-hover:rotate-12 transition-transform" />
+              <ArrowRight size={15} className="text-[#08090A] group-hover:translate-x-1 transition-transform" />
             </button>
 
             {/* Explore Destinations Button */}

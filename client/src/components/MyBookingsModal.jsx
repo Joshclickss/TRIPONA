@@ -17,7 +17,7 @@ import {
   Car, 
   Ship, 
   Mountain, 
-  Sparkles, 
+  Sun, 
   ShieldCheck,
   Search,
   ExternalLink
@@ -51,7 +51,7 @@ export default function MyBookingsModal() {
     transportation: Car,
     cruises: Ship,
     adventures: Mountain,
-    wellness: Sparkles,
+    wellness: Sun,
     essentials: ShieldCheck
   };
 

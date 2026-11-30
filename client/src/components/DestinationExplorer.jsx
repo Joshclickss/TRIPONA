@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Sparkles, MapPin, ChevronLeft, ChevronRight, Compass } from 'lucide-react';
+import { ArrowUpRight, MapPin, ChevronLeft, ChevronRight, Compass } from 'lucide-react';
 import { CINEMATIC_DESTINATIONS } from '../data/cinematicDestinations';
 
 export default function DestinationExplorer({ onSelectDestination }) {
@@ -104,9 +104,9 @@ export default function DestinationExplorer({ onSelectDestination }) {
                   {dest.vibe}
                 </span>
 
-                <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold text-[#061117] bg-[#A9DDF0] opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                  <Sparkles size={12} />
+                <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-semibold text-[#08090A] bg-white opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
                   <span>Plan</span>
+                  <ArrowUpRight size={12} />
                 </div>
               </div>
             </div>

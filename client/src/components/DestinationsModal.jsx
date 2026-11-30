@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Search, MapPin, DollarSign, Star, Compass, Sparkles, Loader2 } from 'lucide-react';
+import { X, Search, MapPin, DollarSign, Star, Compass, ArrowUpRight, Loader2 } from 'lucide-react';
 
 export default function DestinationsModal({ isOpen, onClose, onSelectDestination }) {
   const [destinations, setDestinations] = useState([]);
@@ -144,10 +144,10 @@ export default function DestinationsModal({ isOpen, onClose, onSelectDestination
                       onSelectDestination(dest.name);
                       onClose();
                     }}
-                    className="w-full mt-2 py-2 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-cyan-500 hover:text-black transition-all flex items-center justify-center gap-2 border border-white/15 active:scale-95"
+                    className="w-full mt-2 py-2 rounded-xl text-xs font-semibold text-[#08090A] bg-white hover:bg-neutral-200 transition-all flex items-center justify-center gap-1.5 active:scale-95"
                   >
-                    <Sparkles size={13} />
                     <span>Plan Trip Here</span>
+                    <ArrowUpRight size={13} />
                   </button>
                 </div>
               </div>

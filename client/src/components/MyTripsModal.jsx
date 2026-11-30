@@ -7,7 +7,7 @@ import {
   Plus,
   Trash2,
   Loader2,
-  Sparkles,
+  Compass,
   Download,
   Share2,
   FileText,
@@ -68,13 +68,13 @@ export default function MyTripsModal({ isOpen, onClose, onPlanNewTrip }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-fadeIn">
-      <div className="relative w-full max-w-4xl rounded-3xl p-6 sm:p-8 bg-[#090B0E] border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.98),0_0_40px_rgba(168,85,247,0.25)] max-h-[88vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-4xl rounded-2xl p-6 sm:p-8 bg-[#111316] border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.85)] max-h-[88vh] flex flex-col">
         
         {/* Toast notification inside modal */}
         {toastMsg && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-xl bg-purple-950/90 border border-purple-500/40 text-purple-200 text-xs backdrop-blur-md shadow-xl flex items-center gap-1.5">
-            <Sparkles size={13} />
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-xl bg-[#181B20] border border-white/15 text-white text-xs shadow-xl flex items-center gap-1.5">
+            <Check size={13} className="text-emerald-400" />
             <span>{toastMsg}</span>
           </div>
         )}
@@ -135,9 +135,9 @@ export default function MyTripsModal({ isOpen, onClose, onPlanNewTrip }) {
                   onClose();
                   if (onPlanNewTrip) onPlanNewTrip();
                 }}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 active:scale-95 transition-all"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-semibold text-[#08090A] bg-white hover:bg-neutral-200 active:scale-95 transition-all"
               >
-                <Sparkles size={14} className="text-[#06B6D4]" />
+                <Compass size={14} />
                 <span>Plan A Trip Now</span>
               </button>
             </div>

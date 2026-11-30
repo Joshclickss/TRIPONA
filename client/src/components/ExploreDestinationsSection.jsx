@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Sparkles, MapPin, Star, Compass, Filter } from 'lucide-react';
+import { Search, ArrowUpRight, MapPin, Star, Compass, Filter } from 'lucide-react';
 import { ALL_AUTO_SCROLL_DESTINATIONS } from '../data/autoScrollDestinations';
 
 export default function ExploreDestinationsSection({ onSelectDestination }) {
@@ -133,9 +133,9 @@ export default function ExploreDestinationsSection({ onSelectDestination }) {
 
                 {/* Plan Trip Button */}
                 <div className="pt-2 flex justify-end">
-                  <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold text-[#08090A] bg-white group-hover:bg-[#A855F7] group-hover:text-white transition-all duration-300 shadow-lg">
-                    <Sparkles size={12} />
+                  <div className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[11px] font-semibold text-[#08090A] bg-white group-hover:bg-neutral-200 transition-all duration-200 shadow-sm">
                     <span>Plan Journey</span>
+                    <ArrowUpRight size={12} />
                   </div>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Mic, Send, Heart, MapPin, Calendar, Check, Users, Compass, Sliders, Plane, ShieldCheck } from 'lucide-react';
+import { Mic, Send, Heart, MapPin, Calendar, Check, Users, Compass, Sliders, Plane, ShieldCheck } from 'lucide-react';
 
 export default function HowItWorksSection() {
   const [inputText, setInputText] = useState('5 days in Munnar & Alappuzha with private houseboat and tea valley walks...');
@@ -83,16 +83,16 @@ export default function HowItWorksSection() {
               </div>
             </div>
 
-            {/* AI Prompt Capsule Bar below grid */}
-            <div className="mt-4 w-full max-w-lg p-2.5 rounded-2xl glass-panel border border-white/15 shadow-xl flex items-center justify-between gap-3">
+            {/* Prompt Capsule Bar below grid */}
+            <div className="mt-4 w-full max-w-lg p-2.5 rounded-2xl glass-panel border border-white/10 shadow-xl flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 pl-2">
-                <span className="w-2 h-2 rounded-full bg-[#A855F7] animate-ping" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                 <span className="text-xs text-white/80 font-medium truncate max-w-[280px]">
                   {inputText}
                 </span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#A855F7] to-[#06B6D4] flex items-center justify-center shrink-0 shadow-md">
-                <Sparkles size={14} className="text-white" />
+              <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center shrink-0 shadow-sm">
+                <Send size={13} className="text-[#08090A]" />
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Sparkles, MapPin, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, MapPin, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { 
   KERALA_DESTINATIONS, 
   INDIA_DESTINATIONS, 
@@ -70,9 +70,9 @@ export default function DestinationAutoScroll({ onSelectDestination }) {
 
         {/* Floating Quick Plan Action */}
         <div className="pt-1 flex justify-end">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold text-[#08090A] bg-white group-hover:bg-[#A855F7] group-hover:text-white transition-all duration-300 shadow-md">
-            <Sparkles size={11} />
+          <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-semibold text-[#08090A] bg-white group-hover:bg-neutral-200 transition-all duration-200 shadow-sm">
             <span>Plan Trip</span>
+            <ArrowUpRight size={11} />
           </div>
         </div>
       </div>

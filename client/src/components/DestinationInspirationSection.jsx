@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, MapPin, Star, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, MapPin, Star } from 'lucide-react';
 
 export default function DestinationInspirationSection() {
   const destinations = [

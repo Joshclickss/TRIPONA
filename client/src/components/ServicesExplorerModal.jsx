@@ -10,7 +10,7 @@ import {
   Car, 
   Ship, 
   Mountain, 
-  Sparkles, 
+  Sun, 
   ShieldCheck, 
   Star, 
   CheckCircle, 
@@ -59,7 +59,7 @@ export default function ServicesExplorerModal() {
     { id: 'transportation', label: 'Ground & Rail', icon: Car, tag: 'GROUND & RAIL' },
     { id: 'cruises', label: 'Cruises & Yachts', icon: Ship, tag: 'OCEAN ESCAPES' },
     { id: 'adventures', label: 'Adventures', icon: Mountain, tag: 'THRILL SEEKERS' },
-    { id: 'wellness', label: 'Wellness Retreats', icon: Sparkles, tag: 'RELAX & RECHARGE' },
+    { id: 'wellness', label: 'Wellness Retreats', icon: Sun, tag: 'RELAX & RECHARGE' },
     { id: 'essentials', label: 'Travel Essentials', icon: ShieldCheck, tag: 'TRAVEL MADE EASY' }
   ];
 

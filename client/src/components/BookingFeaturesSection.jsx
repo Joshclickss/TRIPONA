@@ -7,7 +7,7 @@ import {
   Car, 
   Ship, 
   Mountain, 
-  Sparkles, 
+  Sun, 
   ShieldCheck, 
   ArrowUpRight, 
   Search, 
@@ -108,7 +108,7 @@ export default function BookingFeaturesSection() {
     },
     {
       id: 'wellness',
-      icon: Sparkles,
+      icon: Sun,
       title: 'Wellness & Retreats',
       subtitle: 'RELAX & RECHARGE',
       description: 'Holistic Ayurvedic retreats, thermal spring sanctuaries, daily yoga immersions, and restorative sound meditation in tranquil nature.',

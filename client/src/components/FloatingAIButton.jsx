@@ -1,19 +1,16 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { Compass } from 'lucide-react';
 
 export default function FloatingAIButton({ onClick }) {
   return (
     <div className="fixed bottom-6 right-6 z-40">
       <button
         onClick={onClick}
-        className="group relative flex items-center gap-2.5 px-5 py-3 rounded-full text-xs font-bold text-[#061117] bg-[#A9DDF0] hover:bg-white shadow-[0_0_35px_rgba(169,221,240,0.5)] transition-all duration-300 active:scale-95 border border-white/40"
-        aria-label="Open AI Trip Planner"
+        className="group relative flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold text-[#08090A] bg-white hover:bg-neutral-200 shadow-lg transition-all duration-200 active:scale-95 border border-white/20"
+        aria-label="Open Trip Planner"
       >
-        <div className="relative">
-          <Sparkles size={16} className="text-[#061117] group-hover:rotate-12 transition-transform" />
-          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-[#123B4A] animate-ping" />
-        </div>
-        <span className="tracking-wide">AI Trip Planner</span>
+        <Compass size={15} className="text-[#08090A] group-hover:rotate-45 transition-transform" />
+        <span className="tracking-wide">Trip Planner</span>
       </button>
     </div>
   );

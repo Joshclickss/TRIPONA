@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Sparkles,
   MapPin,
   Calendar,
   Users,
@@ -386,8 +385,8 @@ export default function AdvancedAIPlanner({ initialDestination = '' }) {
       
       {/* Toast notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F141C] border border-white/20 text-white shadow-2xl backdrop-blur-xl text-xs animate-bounce">
-          <Sparkles size={14} className="text-[#06B6D4]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111316] border border-white/15 text-white shadow-2xl text-xs">
+          <Check size={14} className="text-emerald-400" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -469,7 +468,7 @@ export default function AdvancedAIPlanner({ initialDestination = '' }) {
                   </>
                 ) : (
                   <>
-                    <Sparkles size={14} />
+                    <Compass size={14} />
                     <span>Generate Masterplan</span>
                   </>
                 )}
@@ -1017,8 +1016,8 @@ export default function AdvancedAIPlanner({ initialDestination = '' }) {
                         <span><strong>Overnight Stay:</strong> {typeof dayItem.hotel === 'object' ? `${dayItem.hotel.name} (${dayItem.hotel.type || 'Boutique'})` : (dayItem.hotel || 'Curated Boutique Sanctuary')}</span>
                       </div>
                       {dayItem.tips && (
-                        <div className="flex items-center gap-1.5 text-cyan-300/80">
-                          <Sparkles size={12} className="text-[#A855F7] shrink-0" />
+                        <div className="flex items-center gap-1.5 text-white/70">
+                          <Compass size={12} className="text-white/50 shrink-0" />
                           <span>{dayItem.tips}</span>
                         </div>
                       )}
@@ -1453,8 +1452,8 @@ export default function AdvancedAIPlanner({ initialDestination = '' }) {
             <div className="glass-panel p-6 sm:p-7 rounded-3xl border border-white/15 shadow-2xl relative overflow-hidden backdrop-blur-2xl">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#A855F7] to-[#06B6D4] flex items-center justify-center text-white">
-                    <Sparkles size={14} />
+                  <div className="w-7 h-7 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center text-white">
+                    <SlidersHorizontal size={14} />
                   </div>
                   <h4 className="text-sm sm:text-base font-bold text-white font-heading">
                     Universal AI Customization Console

@@ -12,7 +12,6 @@ import {
   ArrowLeft, 
   FileText, 
   QrCode, 
-  Sparkles,
   AlertCircle
 } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
@@ -306,7 +305,7 @@ export default function BookingCheckoutModal() {
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { id: 'credit_card', label: 'Credit Card', icon: CreditCard },
-                  { id: 'upi_netbanking', label: 'UPI / NetBanking', icon: Sparkles },
+                  { id: 'upi_netbanking', label: 'UPI / NetBanking', icon: QrCode },
                   { id: 'pay_at_venue', label: 'Pay at Venue', icon: Lock }
                 ].map((m) => {
                   const Icon = m.icon;
