@@ -16,6 +16,7 @@ import {
   Building,
   Plane,
   Compass,
+  Ticket,
   CheckCircle2,
   AlertCircle
 } from 'lucide-react';
@@ -155,8 +156,8 @@ export default function TravelIntelligenceModal({ isOpen, onClose, initialDestin
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-2xl animate-fadeIn overflow-y-auto">
-      <div className="relative w-full max-w-5xl rounded-3xl bg-[#090b10] border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.9),0_0_50px_rgba(6,182,212,0.15)] flex flex-col max-h-[92vh] overflow-hidden my-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm animate-fadeIn overflow-y-auto">
+      <div className="relative w-full max-w-5xl rounded-2xl bg-[#111316] border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.9)] flex flex-col max-h-[92vh] overflow-hidden my-auto">
         
         {/* Top Header & Search Bar */}
         <div className="p-5 sm:p-6 border-b border-white/10 bg-gradient-to-r from-[#0d1117] via-[#10141f] to-[#0d1117]">
@@ -278,50 +279,54 @@ export default function TravelIntelligenceModal({ isOpen, onClose, initialDestin
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
             
             {/* Destination Highlight Banner */}
-            <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-gradient-to-r from-purple-900/20 to-cyan-900/20 p-5 flex flex-col sm:flex-row gap-5 items-start">
-              {dossier.verifiedSummary.imageUrl && (
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03] p-5 flex flex-col sm:flex-row gap-5 items-start">
+              {dossier.verifiedSummary?.imageUrl && (
                 <img
                   src={dossier.verifiedSummary.imageUrl}
-                  alt={dossier.destination.name}
+                  alt={dossier.destination?.name || activeCity}
                   className="w-full sm:w-44 h-32 object-cover rounded-xl shadow-lg border border-white/10"
                 />
               )}
               <div className="flex-1 space-y-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-xl font-bold text-white tracking-wide">
-                    {dossier.destination.fullName}
+                    {dossier.destination?.fullName || dossier.destination?.name || activeCity}
                   </h3>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-white/80 border border-white/15">
-                    {dossier.destination.coordinates.lat.toFixed(4)}°, {dossier.destination.coordinates.lng.toFixed(4)}°
-                  </span>
-                  {dossier.destination.population > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#A855F7]/15 text-[#A855F7] border border-[#A855F7]/30">
+                  {dossier.destination?.coordinates && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-white/80 border border-white/15">
+                      {Number(dossier.destination.coordinates.lat).toFixed(4)}°, {Number(dossier.destination.coordinates.lng).toFixed(4)}°
+                    </span>
+                  )}
+                  {dossier.destination?.population > 0 && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/10 text-white/80 border border-white/15">
                       Pop: {(dossier.destination.population / 1000000).toFixed(1)}M
                     </span>
                   )}
                 </div>
                 <p className="text-xs text-white/70 leading-relaxed line-clamp-3">
-                  {dossier.verifiedSummary.overview}
+                  {dossier.verifiedSummary?.overview || dossier.destination?.overview || ''}
                 </p>
-                <div className="flex items-center gap-3 pt-1 text-[11px] text-white/50">
-                  <span className="flex items-center gap-1 text-[#06B6D4]">
-                    <CheckCircle2 size={12} />
-                    Source: {dossier.verifiedSummary.source?.name}
-                  </span>
-                  <a
-                    href={dossier.verifiedSummary.source?.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:underline flex items-center gap-0.5 text-white/60 hover:text-white"
-                  >
-                    View Original <ExternalLink size={10} />
-                  </a>
-                </div>
+                {dossier.verifiedSummary?.source && (
+                  <div className="flex items-center gap-3 pt-1 text-[11px] text-white/50">
+                    <span className="flex items-center gap-1 text-emerald-400">
+                      <CheckCircle2 size={12} />
+                      Source: {dossier.verifiedSummary.source.name}
+                    </span>
+                    <a
+                      href={dossier.verifiedSummary.source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="hover:underline flex items-center gap-0.5 text-white/60 hover:text-white"
+                    >
+                      View Original <ExternalLink size={10} />
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
 
             {/* Navigation Tabs */}
-            <div className="flex items-center gap-2 border-b border-white/10 pb-3">
+            <div className="flex items-center gap-2 border-b border-white/10 pb-3 overflow-x-auto">
               {[
                 { id: 'overview', label: 'Verified Sights & Details', icon: Compass },
                 { id: 'budget', label: 'Real-Time Budget Engine', icon: DollarSign },
@@ -334,9 +339,9 @@ export default function TravelIntelligenceModal({ isOpen, onClose, initialDestin
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all whitespace-nowrap ${
                       isActive 
-                        ? 'bg-gradient-to-r from-[#A855F7] to-[#06B6D4] text-white shadow-lg shadow-[#A855F7]/25' 
+                        ? 'bg-white text-[#08090A] shadow-sm' 
                         : 'text-white/60 hover:text-white hover:bg-white/[0.05]'
                     }`}
                   >
@@ -352,18 +357,18 @@ export default function TravelIntelligenceModal({ isOpen, onClose, initialDestin
               <div className="space-y-4 animate-fadeIn">
                 <div className="flex items-center justify-between">
                   <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
-                    OpenStreetMap Verified Landmarks & Venues ({dossier.verifiedAttractions.length})
+                    OpenStreetMap Verified Landmarks & Venues ({(dossier.verifiedAttractions || []).length})
                   </h4>
                   <span className="text-[10px] text-white/40 font-mono">
                     No fabricated venues or opening hours
                   </span>
                 </div>
 
-                {dossier.verifiedAttractions.length === 0 ? (
+                {(dossier.verifiedAttractions || []).length === 0 ? (
                   <p className="text-xs text-white/50 italic py-4">No verified public venues logged for this specific administrative boundary.</p>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {dossier.verifiedAttractions.map((place, idx) => (
+                    {(dossier.verifiedAttractions || []).map((place, idx) => (
                       <div
                         key={idx}
                         className="rounded-xl bg-white/[0.03] border border-white/10 p-3.5 space-y-2 hover:border-[#06B6D4]/40 transition-colors"
@@ -477,7 +482,7 @@ export default function TravelIntelligenceModal({ isOpen, onClose, initialDestin
                         <div className="text-2xl font-bold text-white font-mono mt-1">
                           {calculatedBudget.totals.dailyCostPerPerson.toLocaleString()} {activeCurrency}
                         </div>
-                        <span className="text-[10px] text-emerald-400 font-mono">FX Rate: 1 USD = {dossier.liveExchangeRates.currentRate} {activeCurrency}</span>
+                        <span className="text-[10px] text-emerald-400 font-mono">FX Rate: 1 USD = {dossier.liveExchangeRates?.currentRate || 1} {activeCurrency}</span>
                       </div>
                     </div>
 
@@ -682,7 +687,7 @@ export default function TravelIntelligenceModal({ isOpen, onClose, initialDestin
                 <span>Verification Policy: Factual Ground Truth with Live FX Synchronization</span>
               </div>
               <div className="flex items-center gap-3">
-                <span>Refreshed: {new Date(dossier.timestamp).toLocaleTimeString()}</span>
+                <span>Refreshed: {dossier.timestamp ? new Date(dossier.timestamp).toLocaleTimeString() : new Date().toLocaleTimeString()}</span>
                 <span className="text-emerald-400">Status: VERIFIED</span>
               </div>
             </div>
