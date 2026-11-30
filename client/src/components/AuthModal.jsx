@@ -4,7 +4,7 @@ import {
   Mail, 
   Lock, 
   User, 
-  Sparkles, 
+  Compass, 
   Loader2, 
   Check, 
   Eye, 
@@ -12,7 +12,6 @@ import {
   CheckCircle2, 
   AlertCircle 
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthModal({ isOpen, onClose }) {
@@ -191,8 +190,8 @@ export default function AuthModal({ isOpen, onClose }) {
       aria-labelledby="auth-modal-title"
     >
       <div 
-        className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-7 bg-[#0d0d14] border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_40px_rgba(168,85,247,0.3)] transition-all"
-        style={{ animation: 'fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)' }}
+        className="relative w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl p-5 sm:p-7 bg-[#111316] border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.85)] transition-all"
+        style={{ animation: 'fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1)' }}
       >
         {/* Close Button */}
         <button
@@ -207,20 +206,18 @@ export default function AuthModal({ isOpen, onClose }) {
 
         {/* Header */}
         <div className="text-center mb-5">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 via-pink-600 to-orange-500 mx-auto mb-2.5 flex items-center justify-center p-[1px] shadow-[0_0_20px_rgba(168,85,247,0.5)]">
-            <div className="w-full h-full rounded-full bg-[#0d0d14] flex items-center justify-center">
-              <Sparkles size={18} className="text-pink-300" />
-            </div>
+          <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 mx-auto mb-3 flex items-center justify-center">
+            <Compass size={18} className="text-white/90" />
           </div>
-          <h3 id="auth-modal-title" className="text-xl sm:text-2xl font-bold text-white font-heading">
-            {isForgotPass ? 'Reset Password' : isRegister ? 'Create TRIPONA Account' : 'Welcome to TRIPONA'}
+          <h3 id="auth-modal-title" className="text-xl sm:text-2xl font-semibold text-white tracking-tight font-heading">
+            {isForgotPass ? 'Reset Password' : isRegister ? 'Create TRIPONA Account' : 'Sign in to TRIPONA'}
           </h3>
-          <p className="text-xs text-[#A5A5A5] mt-1 max-w-xs mx-auto">
+          <p className="text-xs text-white/50 mt-1 max-w-xs mx-auto">
             {isForgotPass
               ? 'Enter your email to receive recovery instructions'
               : isRegister
-              ? 'Sign up for access to AI trip planning, itineraries & bookings'
-              : 'Sign in to access your saved journeys & bookings'}
+              ? 'Create an account to save itineraries and manage bookings'
+              : 'Access your saved trips, itineraries, and bookings'}
           </p>
         </div>
 
@@ -309,7 +306,7 @@ export default function AuthModal({ isOpen, onClose }) {
                   }}
                   placeholder="Alexander Scott"
                   disabled={loading}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400/30 transition-all disabled:opacity-50"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/15 transition-all disabled:opacity-50"
                 />
               </div>
             </div>
@@ -330,7 +327,7 @@ export default function AuthModal({ isOpen, onClose }) {
                 }}
                 placeholder="you@domain.com"
                 disabled={loading}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400/30 transition-all disabled:opacity-50"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/15 transition-all disabled:opacity-50"
               />
             </div>
           </div>
@@ -347,7 +344,7 @@ export default function AuthModal({ isOpen, onClose }) {
                       setError('');
                       setMessage('');
                     }}
-                    className="text-[10px] text-purple-300 hover:text-purple-200 underline focus:outline-none"
+                    className="text-[10px] text-white/70 hover:text-white underline focus:outline-none"
                   >
                     Forgot Password?
                   </button>
@@ -366,7 +363,7 @@ export default function AuthModal({ isOpen, onClose }) {
                   }}
                   placeholder={isRegister ? 'At least 6 characters' : 'Enter your password'}
                   disabled={loading}
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white text-xs focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400/30 transition-all disabled:opacity-50"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-white text-xs focus:outline-none focus:border-white/40 focus:ring-1 focus:ring-white/15 transition-all disabled:opacity-50"
                 />
                 {/* Password visibility toggle */}
                 <button
@@ -390,7 +387,7 @@ export default function AuthModal({ isOpen, onClose }) {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-3.5 h-3.5 rounded bg-white/10 border border-white/20 text-purple-600 focus:ring-purple-400 focus:ring-offset-0 focus:ring-1 cursor-pointer"
+                  className="w-3.5 h-3.5 rounded bg-white/10 border border-white/20 text-white focus:ring-white/30 focus:ring-offset-0 focus:ring-1 cursor-pointer accent-white"
                 />
                 <span>Remember me on this device</span>
               </label>
@@ -401,7 +398,7 @@ export default function AuthModal({ isOpen, onClose }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 py-3 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full mt-2 py-2.5 rounded-xl font-semibold text-xs text-[#08090A] bg-white hover:bg-neutral-200 shadow-sm transition-all flex items-center justify-center gap-2 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <span className="flex items-center gap-2">
@@ -428,7 +425,7 @@ export default function AuthModal({ isOpen, onClose }) {
                 setError('');
                 setMessage('');
               }}
-              className="text-purple-300 hover:text-purple-200 font-semibold underline underline-offset-2"
+              className="text-white/80 hover:text-white font-semibold underline underline-offset-2"
             >
               Back to Sign In
             </button>
@@ -442,7 +439,7 @@ export default function AuthModal({ isOpen, onClose }) {
                   setError('');
                   setMessage('');
                 }}
-                className="text-purple-300 hover:text-purple-200 font-semibold underline underline-offset-2 ml-1"
+                className="text-white/80 hover:text-white font-semibold underline underline-offset-2 ml-1"
               >
                 {isRegister ? 'Sign In' : 'Create an Account'}
               </button>

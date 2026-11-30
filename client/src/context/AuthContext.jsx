@@ -1,5 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
-import confetti from 'canvas-confetti';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { 
   auth, 
   googleProvider, 
@@ -44,30 +43,28 @@ export const AuthProvider = ({ children }) => {
   const [loginSuccess, setLoginSuccess] = useState(null); // { name, isNew }
   const loginSuccessTimerRef = useRef(null);
 
-  // Global trigger for the 3.2s luxury login animation
-  const triggerLoginSuccess = (displayName, isNew = false, durationMs = 3200) => {
+  // Clear login success and ensure timers are cancelled
+  const clearLoginSuccess = useCallback(() => {
     if (loginSuccessTimerRef.current) {
       clearTimeout(loginSuccessTimerRef.current);
+      loginSuccessTimerRef.current = null;
     }
-    setLoginSuccess({ name: displayName, isNew });
+    setLoginSuccess(null);
+  }, []);
 
-    // Safe celebration confetti
-    try {
-      if (typeof confetti === 'function') {
-        confetti({
-          particleCount: 65,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#A855F7', '#EC4899', '#06B6D4', '#EAB308'],
-          disableForReducedMotion: true
-        });
-      }
-    } catch (e) {}
+  // Global trigger for the 3.2s login confirmation transition
+  const triggerLoginSuccess = useCallback((displayName, isNew = false, durationMs = 3200) => {
+    if (loginSuccessTimerRef.current) {
+      clearTimeout(loginSuccessTimerRef.current);
+      loginSuccessTimerRef.current = null;
+    }
+    setLoginSuccess({ name: displayName, isNew, timestamp: Date.now() });
 
     loginSuccessTimerRef.current = setTimeout(() => {
       setLoginSuccess(null);
+      loginSuccessTimerRef.current = null;
     }, durationMs);
-  };
+  }, []);
 
   // Helper to persist or clear session tokens across local or session storage
   const persistUserSession = (userObj, token, remember = true) => {
@@ -412,7 +409,7 @@ export const AuthProvider = ({ children }) => {
       authError,
       loginSuccess,
       triggerLoginSuccess,
-      clearLoginSuccess: () => setLoginSuccess(null),
+      clearLoginSuccess,
       login,
       loginWithGoogle,
       register,

@@ -71,7 +71,7 @@ assert(fs.existsSync(authContextPath), 'AuthContext.jsx exists');
 const authContextContent = fs.readFileSync(authContextPath, 'utf8');
 
 assert(authContextContent.includes('triggerLoginSuccess'), 'Global triggerLoginSuccess function implemented');
-assert(authContextContent.includes('confetti'), 'Celebration confetti integrated on login success');
+assert(authContextContent.includes('clearLoginSuccess'), 'Global clearLoginSuccess function implemented to prevent stuck overlay');
 assert(authContextContent.includes('3200'), 'Login success animation duration configured for 3.2s (within 1-4 seconds window)');
 assert(authContextContent.includes('persistUserSession'), 'Session persistence manager function defined');
 assert(authContextContent.includes('sessionStorage'), 'Supports sessionStorage for non-remembered sessions');

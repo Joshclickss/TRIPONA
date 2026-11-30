@@ -4,7 +4,7 @@ import {
   ChevronRight, 
   Compass, 
   Globe, 
-  Sparkles,
+  ArrowUpRight,
   Play,
   Pause
 } from 'lucide-react';
@@ -242,14 +242,14 @@ export default function HeroSection({
 
           <span className="w-[1px] h-3 bg-white/15" />
 
-          {/* 3. AI Planner Button (Short, Compact Luxury Accent) */}
+          {/* 3. Plan Trip Button (Crisp Editorial Accent) */}
           <button
             onClick={handleTriggerPlanner}
-            className="group inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-[#A855F7] to-[#06B6D4] hover:from-[#9333EA] hover:to-[#0891B2] border border-white/20 shadow-[0_0_15px_rgba(168,85,247,0.4)] hover:shadow-[0_0_20px_rgba(6,182,212,0.6)] transition-all active:scale-95 flex-shrink-0"
-            aria-label="Open AI Planner"
+            className="group inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold text-[#08090A] bg-white hover:bg-neutral-200 transition-all active:scale-95 flex-shrink-0"
+            aria-label="Open Trip Planner"
           >
-            <Sparkles size={13} className="text-white group-hover:rotate-12 transition-transform animate-pulse" />
-            <span>AI Planner</span>
+            <span>Plan Trip</span>
+            <ArrowUpRight size={13} className="text-[#08090A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </button>
 
           <span className="w-[1px] h-3 bg-white/15" />

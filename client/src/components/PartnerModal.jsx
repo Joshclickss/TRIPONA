@@ -20,8 +20,8 @@ export default function PartnerModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-lg rounded-3xl p-6 sm:p-8 bg-[#0d0d14] border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.95),0_0_40px_rgba(168,85,247,0.3)]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+      <div className="relative w-full max-w-lg rounded-2xl p-6 sm:p-8 bg-[#111316] border border-white/10 shadow-[0_24px_64px_rgba(0,0,0,0.85)]">
         
         {/* Close Button */}
         <button
@@ -32,14 +32,12 @@ export default function PartnerModal({ isOpen, onClose }) {
         </button>
 
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-600 via-pink-600 to-teal-500 p-[1.5px] shadow-[0_0_20px_rgba(168,85,247,0.5)]">
-            <div className="w-full h-full rounded-full bg-[#0d0d14] flex items-center justify-center">
-              <Handshake size={18} className="text-teal-300" />
-            </div>
+          <div className="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center">
+            <Handshake size={18} className="text-white/90" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-white font-heading">Partner With TRIPONA</h3>
-            <p className="text-xs text-[#A5A5A5]">Connect your travel service to our AI ecosystem</p>
+            <h3 className="text-xl font-semibold text-white tracking-tight font-heading">Partner With TRIPONA</h3>
+            <p className="text-xs text-white/50">Connect your travel service to our global network</p>
           </div>
         </div>
 
@@ -110,7 +108,7 @@ export default function PartnerModal({ isOpen, onClose }) {
 
             <button
               type="submit"
-              className="w-full mt-2 py-3 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-purple-600 via-pink-600 to-teal-500 shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-2 active:scale-98"
+              className="w-full mt-2 py-2.5 rounded-xl font-semibold text-xs text-[#08090A] bg-white hover:bg-neutral-200 shadow-sm transition-all flex items-center justify-center gap-2 active:scale-98"
             >
               Submit Partnership Application
             </button>

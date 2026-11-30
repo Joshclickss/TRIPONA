@@ -155,20 +155,17 @@ export default function BookingFeaturesSection() {
   };
 
   return (
-    <section id="features" className="relative py-24 md:py-32 bg-[#050505] overflow-hidden border-t border-white/[0.04]">
-      
-      {/* Background Soft Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-gradient-to-r from-purple-900/15 via-pink-900/10 to-cyan-950/15 blur-[160px] rounded-full pointer-events-none" />
+    <section id="features" className="relative py-24 md:py-32 bg-[#08090A] overflow-hidden border-t border-white/[0.06]">
 
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
         
         {/* Section Header: Left Badge + Heading, Right Description */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/[0.06] border border-white/10">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4] animate-ping" />
-              <span className="text-[11px] font-semibold tracking-[0.2em] text-[#A9DDF0] uppercase">
-                COMPLETE TRAVEL BOOKING MODULE
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#A9DDF0]" />
+              <span className="text-[11px] font-semibold tracking-[0.18em] text-white/75 uppercase">
+                Travel Booking Suite
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight font-heading">

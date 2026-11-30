@@ -1,5 +1,5 @@
 import React from 'react';
-import { Apple, Play, Sparkles } from 'lucide-react';
+import { Apple, Play, Compass } from 'lucide-react';
 
 export default function MobileAppSection() {
   return (
@@ -16,9 +16,8 @@ export default function MobileAppSection() {
               alt="Sunset Background"
               className="w-full h-full object-cover opacity-40 scale-105 filter blur-[1px]"
             />
-            {/* Atmospheric Sunset Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#180e25]/95 via-[#231126]/85 to-[#2c1320]/90" />
-            <div className="absolute top-0 right-0 w-[350px] h-[350px] bg-gradient-to-bl from-orange-500/25 via-pink-600/25 to-purple-600/25 blur-[80px] pointer-events-none" />
+            {/* Clean Editorial Dark Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0C0E12]/95 via-[#111419]/88 to-[#0C0E12]/95" />
           </div>
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -76,47 +75,43 @@ export default function MobileAppSection() {
             <div className="lg:col-span-5 relative flex items-center justify-center min-h-[290px] sm:min-h-[330px]">
               
               {/* Back Phone: Login Screen */}
-              <div className="relative w-44 sm:w-48 rounded-[28px] p-2 bg-gradient-to-b from-[#352542] via-[#1b1424] to-[#0e0a14] border border-white/25 shadow-xl z-10 -rotate-6 hover:rotate-0 transition-transform duration-500">
-                <div className="relative rounded-[22px] overflow-hidden bg-[#0c0812] border border-white/10 p-3 space-y-2">
+              <div className="relative w-44 sm:w-48 rounded-[28px] p-2 bg-gradient-to-b from-[#23262D] via-[#15171C] to-[#0B0C0E] border border-white/20 shadow-xl z-10 -rotate-6 hover:rotate-0 transition-transform duration-500">
+                <div className="relative rounded-[22px] overflow-hidden bg-[#0E1013] border border-white/10 p-3 space-y-2">
                   <div className="w-10 h-2.5 bg-black rounded-full mx-auto" />
                   <div className="text-center pt-1">
-                    <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 mx-auto mb-1.5 flex items-center justify-center p-[1px]">
-                      <div className="w-full h-full rounded-full bg-[#0c0812] flex items-center justify-center">
-                        <Sparkles size={10} className="text-pink-300" />
-                      </div>
+                    <div className="w-6 h-6 rounded-lg bg-white/10 border border-white/15 mx-auto mb-1.5 flex items-center justify-center">
+                      <Compass size={11} className="text-white/90" />
                     </div>
-                    <div className="text-[11px] font-bold text-white">Log In</div>
-                    <div className="text-[8px] text-white/50">Welcome to TRIPONA</div>
+                    <div className="text-[11px] font-semibold text-white">Sign In</div>
+                    <div className="text-[8px] text-white/50">TRIPONA Account</div>
                   </div>
 
                   <div className="space-y-1.5 pt-1">
-                    <div className="p-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-[9px] text-white/50">
-                      traveler@tripona.ai
+                    <div className="p-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[9px] text-white/50">
+                      alex@domain.com
                     </div>
-                    <div className="p-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-[9px] text-white/50">
+                    <div className="p-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-[9px] text-white/50">
                       ••••••••••••
                     </div>
-                    <div className="py-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 text-center text-[9px] font-bold text-white shadow-sm">
-                      Sign In
+                    <div className="py-1.5 rounded-lg bg-white text-center text-[9px] font-semibold text-[#08090A] shadow-sm">
+                      Continue
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Front Phone: AI Travel Planner with Glowing Purple Orb */}
-              <div className="absolute right-1 sm:right-4 bottom-0 w-48 sm:w-52 rounded-[30px] p-2 bg-gradient-to-b from-[#422240] via-[#201026] to-[#0c0710] border border-white/30 shadow-[0_20px_50px_rgba(0,0,0,0.95)] z-20 rotate-3 hover:rotate-0 transition-transform duration-500">
-                <div className="relative rounded-[24px] overflow-hidden bg-[#0e0717] border border-white/10 p-3 space-y-2.5">
+              {/* Front Phone: Travel Itinerary */}
+              <div className="absolute right-1 sm:right-4 bottom-0 w-48 sm:w-52 rounded-[30px] p-2 bg-gradient-to-b from-[#2B2F37] via-[#17191E] to-[#0B0C0E] border border-white/25 shadow-[0_20px_50px_rgba(0,0,0,0.9)] z-20 rotate-3 hover:rotate-0 transition-transform duration-500">
+                <div className="relative rounded-[24px] overflow-hidden bg-[#0E1013] border border-white/10 p-3 space-y-2.5">
                   <div className="w-12 h-2.5 bg-black rounded-full mx-auto" />
                   
-                  {/* Glowing AI Orb */}
+                  {/* Clean Header */}
                   <div className="flex flex-col items-center text-center pt-0.5">
-                    <div className="relative w-9 h-9 rounded-full bg-gradient-to-tr from-[#9333EA] via-[#EC4899] to-[#F97316] p-[1.5px] shadow-[0_0_20px_rgba(192,38,211,0.6)] animate-orb mb-1">
-                      <div className="w-full h-full rounded-full bg-[#170a2a] flex items-center justify-center">
-                        <Sparkles size={13} className="text-pink-200" />
-                      </div>
+                    <div className="w-8 h-8 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center mb-1.5">
+                      <Compass size={14} className="text-white" />
                     </div>
-                    <div className="text-[11px] font-bold text-white">AI Itinerary Ready</div>
-                    <div className="text-[8px] text-[#A5A5A5]">Tokyo • 5 Days Custom Plan</div>
+                    <div className="text-[11px] font-semibold text-white">Itinerary Ready</div>
+                    <div className="text-[8px] text-white/55">Tokyo • 5 Days Curated</div>
                   </div>
 
                   {/* Destination Card Preview */}

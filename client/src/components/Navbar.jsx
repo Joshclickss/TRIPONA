@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, Bookmark, User, LogOut, Menu, X, Settings, Heart, Ticket, Globe } from 'lucide-react';
+import { Compass, Bookmark, User, LogOut, Menu, X, Settings, Heart, Ticket, Globe } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar({ 
@@ -40,50 +40,50 @@ export default function Navbar({
           <img
             src="/tripona_logo.png"
             alt="TRIPONA"
-            className="h-10 w-auto object-contain drop-shadow-[0_0_8px_rgba(168,85,247,0.4)] group-hover:drop-shadow-[0_0_12px_rgba(6,182,212,0.5)] transition-all duration-300"
+            className="h-10 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity duration-200"
           />
         </a>
 
         {/* Right: The 3 Primary Hero Navigation Actions */}
         <div className="hidden md:flex items-center gap-3">
           
-          {/* Action 1: AI Trip Planner */}
+          {/* Action 1: Trip Planner */}
           <button
             onClick={onOpenPlanner}
-            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-[#A855F7]/25 to-[#06B6D4]/20 hover:from-[#A855F7]/40 hover:to-[#06B6D4]/35 border border-[#A855F7]/40 hover:border-[#A855F7]/70 transition-all duration-300 shadow-[0_0_25px_rgba(168,85,247,0.25)] hover:shadow-[0_0_35px_rgba(168,85,247,0.45)] backdrop-blur-xl active:scale-95"
-            aria-label="Open AI Trip Planner"
+            className="group relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#08090A] bg-white hover:bg-neutral-200 transition-all duration-200 shadow-sm active:scale-95"
+            aria-label="Open Trip Planner"
           >
-            <Sparkles size={14} className="text-[#A855F7] group-hover:rotate-12 transition-transform duration-300" />
-            <span className="tracking-wide">AI Trip Planner</span>
+            <Compass size={14} className="text-[#08090A] group-hover:rotate-45 transition-transform duration-300" />
+            <span className="tracking-wide">Trip Planner</span>
           </button>
 
           {/* Action 2: Global Travel Intelligence */}
           <button
             onClick={onOpenIntelligence}
-            className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-panel hover:bg-white/[0.08] text-xs font-medium text-white/90 hover:text-white border border-[#06B6D4]/30 hover:border-[#06B6D4]/60 transition-all duration-300 shadow-xl backdrop-blur-xl active:scale-95"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel hover:bg-white/[0.08] text-xs font-medium text-white/85 hover:text-white border border-white/10 hover:border-white/25 transition-all duration-200 active:scale-95"
             aria-label="Real-time Global Travel Intelligence"
           >
-            <Globe size={13} className="text-[#06B6D4] group-hover:rotate-45 transition-transform duration-300" />
+            <Globe size={13} className="text-white/70 group-hover:text-white transition-colors" />
             <span className="tracking-wide">Intelligence</span>
           </button>
 
           {/* Action 3: My Trips */}
           <button
             onClick={onOpenMyTrips}
-            className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-panel hover:bg-white/[0.08] text-xs font-medium text-white/90 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl backdrop-blur-xl active:scale-95"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel hover:bg-white/[0.08] text-xs font-medium text-white/85 hover:text-white border border-white/10 hover:border-white/25 transition-all duration-200 active:scale-95"
             aria-label="View My Trips"
           >
-            <Bookmark size={13} className="text-[#06B6D4] group-hover:scale-110 transition-transform" />
+            <Bookmark size={13} className="text-white/70 group-hover:text-white transition-colors" />
             <span className="tracking-wide">My Trips</span>
           </button>
 
           {/* Action 2.5: My Bookings */}
           <button
             onClick={onOpenBookings}
-            className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full glass-panel hover:bg-white/[0.08] text-xs font-medium text-white/90 hover:text-white border border-white/10 hover:border-white/20 transition-all duration-300 shadow-xl backdrop-blur-xl active:scale-95"
+            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel hover:bg-white/[0.08] text-xs font-medium text-white/85 hover:text-white border border-white/10 hover:border-white/25 transition-all duration-200 active:scale-95"
             aria-label="View My Bookings"
           >
-            <Ticket size={13} className="text-[#A855F7] group-hover:scale-110 transition-transform" />
+            <Ticket size={13} className="text-white/70 group-hover:text-white transition-colors" />
             <span className="tracking-wide">Bookings</span>
           </button>
 
@@ -177,10 +177,10 @@ export default function Navbar({
               setMobileMenuOpen(false);
               onOpenPlanner();
             }}
-            className="w-full py-3 rounded-full text-center text-xs font-bold text-white bg-gradient-to-r from-[#A855F7] to-[#06B6D4] shadow-lg flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-full text-center text-xs font-semibold text-[#08090A] bg-white hover:bg-neutral-200 shadow-sm flex items-center justify-center gap-2"
           >
-            <Sparkles size={15} />
-            <span>AI Trip Planner</span>
+            <Compass size={14} />
+            <span>Trip Planner</span>
           </button>
 
           <div className="flex items-center justify-between pt-2 border-t border-white/10">
@@ -189,7 +189,7 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenIntelligence && onOpenIntelligence();
               }}
-              className="text-xs font-semibold text-[#06B6D4] hover:text-white flex items-center gap-1.5"
+              className="text-xs font-medium text-white/80 hover:text-white flex items-center gap-1.5"
             >
               <Globe size={14} />
               <span>Intelligence</span>
@@ -200,9 +200,9 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenMyTrips();
               }}
-              className="text-xs font-semibold text-white/80 hover:text-white flex items-center gap-1.5"
+              className="text-xs font-medium text-white/80 hover:text-white flex items-center gap-1.5"
             >
-              <Bookmark size={14} className="text-[#06B6D4]" />
+              <Bookmark size={14} />
               <span>My Trips</span>
             </button>
 
@@ -211,9 +211,9 @@ export default function Navbar({
                 setMobileMenuOpen(false);
                 onOpenBookings && onOpenBookings();
               }}
-              className="text-xs font-semibold text-white/80 hover:text-white flex items-center gap-1.5"
+              className="text-xs font-medium text-white/80 hover:text-white flex items-center gap-1.5"
             >
-              <Ticket size={14} className="text-[#A855F7]" />
+              <Ticket size={14} />
               <span>Bookings</span>
             </button>
 
@@ -223,7 +223,7 @@ export default function Navbar({
                   setMobileMenuOpen(false);
                   logout();
                 }}
-                className="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1"
+                className="text-xs font-medium text-rose-400 hover:text-rose-300 flex items-center gap-1"
               >
                 <LogOut size={13} />
                 <span>Log Out</span>
@@ -234,10 +234,10 @@ export default function Navbar({
                   setMobileMenuOpen(false);
                   onOpenAuth();
                 }}
-                className="text-xs font-semibold text-[#A855F7] hover:text-white flex items-center gap-1"
+                className="text-xs font-medium text-white hover:text-white/80 flex items-center gap-1"
               >
                 <User size={13} />
-                <span>My Profile</span>
+                <span>Sign In</span>
               </button>
             )}
           </div>
