@@ -37,7 +37,7 @@ export const KERALA_DESTINATIONS = [
     name: 'Wayanad, Kerala',
     tagline: 'Misty mountain valleys, spice groves & waterfalls',
     category: 'Kerala',
-    image: 'https://images.unsplash.com/photo-1609949279531-cf48d64bed89?auto=format&fit=crop&w=1200&q=85',
+    image: 'https://i.pinimg.com/originals/7c/88/f9/7c88f9da83beb83c10a97193f9453b83.jpg',
     rating: '4.89',
     coordinates: '11.6854° N, 76.1320° E',
     duration: '3-4 Days'
